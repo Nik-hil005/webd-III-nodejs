@@ -1,52 +1,60 @@
-// // importing the express
-// const express = require('express');
+const express = require('express');
+const app = express();
+const packages = require('./data/tour');
 
-// // called the function by factory method
 
-// const app = express();
-
-// // importing the packages from the tour.js file 
-// const packages = require('./data.tour');
-
-// // using home route to get the welcome message
-// app.get('/',(req,res)=>{
-//     res.send("Hi there !!! Welcome 🙏")
+// app.get('/', (req, res) => {
+//     res.send('Hello World!');
 // });
 
-// // getting the particular destination according to the route
-// app.get("/packages",(req,res)=>{
-//     if(!des){
-//         res.json(packages);
-//     }
-//     const result = packages.filter(
-//         item => item.destination.toLocaleLowerCase() == des.toLocaleLowerCase()
+// app.get('/packages', (req, res) => {
+//     res.json(packages);
+// });
+
+// app.get('/packages/:id', (req, res) => {
+//     const packageId = parseInt(req.params.id);
+//     const selectedPackage = packages.find(item => item.id === packageId);
+//     res.json(selectedPackage);
+// });
+
+// app.get("/packages", (req, res) => {
+//   const { des } = req.query;
+
+//   if (des) {
+//     const filtered = packages.filter((pkg) =>
+//       pkg.name.includes(des) || pkg.description.includes(des)
 //     );
-//     res.json(result);
+//     return res.json(filtered);
+//   }
+
+//   res.json(packages);
 // })
 
-// // getting the result according to the route 
-// // i.e. id ke according uske corresponding output milegi
-// app.get("/packages/:id",(req,res)=>{
-//     const id = Number(req.params.id);
-//     const onePack = packages.find(
-//         item=>item.id==id
-//     );
-//     res.json(onePack);
-// })
 
-// // this will run the server in the PORT - 5000
-// app.listen(5000,()=>{
-//     console.log("Server is running on port 5000")
-// })
+// 4 folders banate hai MVC me, model, view, controller aur routes.
 
+//_________________________________________________________________________________________________________________________
+
+//model - controller p - fir route p - fir index.js p - fir server start hoga aur client ko response milega.
+//this is bottom to top approach prefferable
 
 const express = require("express");
 const app = express();
 const tourRoute = require("./routes/tourRoute");
 
 app.use(express.json()); //app.use is for middleware , authentication and autherization purpose
-app.use("/api", tourRoute);
+app.use('/api', tourRoute);
+
+app.get('/', (req, res) => {
+    res.send('Server is running');
+});
+
+// app.listen(7000, () => {
+//   console.log("Server is running on port 7000");
+// });
 
 app.listen(7000, () => {
-  console.log("Server is running on port 7000");
+    console.log('server is running on port 7000');
 });
+
+
